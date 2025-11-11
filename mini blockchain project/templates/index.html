@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Blockchain UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --card-bg: #2c2c2c;
+            --text-color: #e0e0e0;
+            --highlight-color: #00ff88;
+            --border-color: #444;
+            --button-bg: #00ff88;
+            --button-text: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: var(--highlight-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+        }
+
+     
+        .form-container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+        }
+
+        .form-container h2 {
+            color: var(--highlight-color);
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-container input {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-color);
+            font-family: inherit;
+        }
+        
+        .form-container input:focus {
+            outline: 2px solid var(--highlight-color);
+            border-color: transparent;
+        }
+
+        .form-container button {
+            background-color: var(--button-bg);
+            color: var(--button-text);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .form-container button:hover {
+            background-color: #00e673;
+            transform: translateY(-2px);
+        }
+
+      
+        .blocks-section h2 {
+            color: var(--highlight-color);
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .block-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            word-wrap: break-word;
+        }
+        
+        .block-card p {
+            margin: 0.5rem 0;
+        }
+        
+        .block-card strong {
+            color: var(--highlight-color);
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Decentralized Ledger</h1>
+        
+        <div class="form-container">
+            <h2>New Transaction</h2>
+            <form method="POST">
+                <input type="text" name="sender" placeholder="Sender" required>
+                <input type="text" name="receiver" placeholder="Receiver" required>
+                <input type="number" name="amount" placeholder="Amount" required>
+                <button type="submit">Add Transaction</button>
+            </form>
+        </div>
+
+        <div class="blocks-section">
+            <h2>Blockchain Blocks</h2>
+            {% for block in chain %}
+                <div class="block-card">
+                    <p><strong>Index:</strong> {{ block.index }}</p>
+                    <p><strong>Hash:</strong> {{ block.hash }}</p>
+                    <p><strong>Previous Hash:</strong> {{ block.previous_hash }}</p>
+                    <p><strong>Data:</strong> {{ block.data }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
